@@ -726,3 +726,55 @@ figure.project-figure figcaption {
     height: clamp(14rem, 40svh, 20rem);
   }
 }
+
+/* --------------------------------------------------------------------------
+ * Buy Me a Coffee Sponsor Button & Floating Corner Widget
+ * -------------------------------------------------------------------------- */
+.g-nav-sponsor {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-inline: 0.35rem 0.5rem;
+  line-height: 0;
+  border-radius: 6px;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.g-nav-sponsor:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.g-nav-sponsor img {
+  display: block;
+  height: 1.4rem;
+  width: auto;
+  border-radius: 5px;
+}
+
+@media (max-width: 48rem) {
+  .g-nav-sponsor {
+    display: none;
+  }
+}
+
+#bmc-wbtn {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  border-radius: 50% !important;
+  box-shadow: 0 6px 18px rgba(24, 41, 53, 0.24) !important;
+  transition: transform 160ms ease, box-shadow 160ms ease !important;
+}
+
+#bmc-wbtn:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  box-shadow: 0 10px 24px rgba(24, 41, 53, 0.32) !important;
+}
+
+#bmc-wbtn img {
+  width: 22px !important;
+  height: 22px !important;
+}
+
