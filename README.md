@@ -9,6 +9,7 @@ An unsigned 32-bit integer square-root hardware instruction (`isqrt rd, rs1`) ad
   <a href="sw/isqrt_integration.c"><img src="https://img.shields.io/badge/Verification-200%2C705%20Passing-brightgreen.svg?logo=checkmarx&logoColor=white" alt="Verification Suite"></a>
   <a href="https://ahmedez-zouine.github.io/cve2-custom-isa-extension/"><img src="https://img.shields.io/badge/Docs-Interactive%20Website-teal.svg" alt="Online Documentation"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-lightgrey.svg" alt="License"></a>
+  <a href="https://buymeacoffee.com/ahmed.ezzouine"><img src="https://img.shields.io/badge/Sponsor-Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=000000" alt="Buy Me a Coffee"></a>
 </p>
 
 <p align="center">

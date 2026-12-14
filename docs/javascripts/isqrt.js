@@ -279,3 +279,108 @@ if (form) {
     explorer.hidden = false;
   }
 }
+
+/* --------------------------------------------------------------------------
+ * Buy Me a Coffee Sponsor Integration (Navbar Badge + Floating Corner Widget)
+ * -------------------------------------------------------------------------- */
+const BMC_HEART_SVG =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='#ffffff'>" +
+      "<path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 " +
+      "2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09" +
+      "C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5" +
+      "c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>"
+  );
+
+function initHeaderSponsor() {
+  const headerInner = document.querySelector(".md-header__inner");
+  if (!headerInner || headerInner.querySelector(".g-nav-sponsor")) return;
+
+  const link = document.createElement("a");
+  link.className = "g-nav-sponsor";
+  link.href = "https://buymeacoffee.com/ahmed.ezzouine";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.title = "Support this open-source RISC-V hardware research";
+  link.setAttribute("aria-label", "Buy me a coffee");
+  link.innerHTML =
+    '<img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=ahmed.ezzouine&button_colour=234c62&font_colour=ffffff&font_family=Inter&outline_colour=234c62&coffee_colour=FFDD00" alt="Buy Me a Coffee" loading="lazy" decoding="async" />';
+  headerInner.appendChild(link);
+}
+
+function initBmcWidget() {
+  if (document.getElementById("bmc-wbtn") || document.querySelector('script[data-name="BMC-Widget"]')) {
+    return;
+  }
+
+  const script = document.createElement("script");
+  script.setAttribute("data-name", "BMC-Widget");
+  script.setAttribute("data-cfasync", "false");
+  script.src = "https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js";
+  script.setAttribute("data-id", "ahmed.ezzouine");
+  script.setAttribute("data-description", "Support me on Buy me a coffee!");
+  script.setAttribute("data-message", "");
+  script.setAttribute("data-color", "#234c62");
+  script.setAttribute("data-position", "Right");
+  script.setAttribute("data-x_margin", "18");
+  script.setAttribute("data-y_margin", "18");
+
+  const dispatchDomReady = () => {
+    window.dispatchEvent(new Event("DOMContentLoaded"));
+  };
+  script.addEventListener("load", () => {
+    setTimeout(dispatchDomReady, 60);
+  });
+  document.body.appendChild(script);
+
+  let attempts = 0;
+  const polishBtn = setInterval(() => {
+    attempts += 1;
+    const btn = document.getElementById("bmc-wbtn");
+    if (btn) {
+      btn.setAttribute("aria-label", "Support on Buy Me a Coffee");
+      btn.setAttribute("role", "button");
+      btn.setAttribute("tabindex", "0");
+      const img = btn.querySelector("img");
+      if (img) {
+        img.src = BMC_HEART_SVG;
+        img.alt = "Sponsor";
+      }
+      if (!btn.dataset.kbdReady) {
+        btn.dataset.kbdReady = "1";
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            btn.click();
+          }
+        });
+      }
+      clearInterval(polishBtn);
+    } else if (attempts > 50) {
+      clearInterval(polishBtn);
+    }
+  }, 120);
+}
+
+function enforceLightMode() {
+  document.documentElement.setAttribute("data-md-color-scheme", "default");
+  if (document.body) {
+    document.body.setAttribute("data-md-color-scheme", "default");
+  }
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i -= 1) {
+      const key = localStorage.key(i);
+      if (key && key.includes("__palette")) {
+        localStorage.removeItem(key);
+      }
+    }
+  } catch (_) {
+    // Ignore storage access errors in restricted privacy modes
+  }
+}
+
+enforceLightMode();
+initHeaderSponsor();
+initBmcWidget();
+
