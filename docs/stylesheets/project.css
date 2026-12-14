@@ -15,19 +15,6 @@
   --md-typeset-a-color: #1f5f82;
 }
 
-[data-md-color-scheme="slate"] {
-  --project-ink: #e3e9ed;
-  --project-muted: #889ba8;
-  --project-accent: #4b8aa8;
-  --project-accent-hover: #65a1bd;
-  --project-rule: #263845;
-  --project-paper: #121c24;
-  --project-surface: #17242e;
-  --md-primary-fg-color: #121c24;
-  --md-accent-fg-color: var(--project-accent);
-  --md-typeset-a-color: #65a6c5;
-}
-
 /* --------------------------------------------------------------------------
  * Left-Aligned, High-Density Technical Layout ("Debut Page Left")
  * -------------------------------------------------------------------------- */
@@ -387,10 +374,6 @@ figure.project-figure figcaption {
   background: #eef4f7;
 }
 
-[data-md-color-scheme="slate"] .md-typeset .preset-chip.is-active {
-  background: #1e303c;
-}
-
 .md-typeset .isqrt-controls {
   display: flex;
   flex-wrap: wrap;
@@ -528,14 +511,6 @@ figure.project-figure figcaption {
   border-color: var(--project-accent);
 }
 
-[data-md-color-scheme="slate"] .md-typeset .isqrt-pair-cell.is-selected {
-  background: #1e303c;
-}
-
-[data-md-color-scheme="slate"] .md-typeset .isqrt-pair-cell.has-one.is-past .pair-bits {
-  color: #34d399;
-}
-
 .md-typeset .isqrt-stage-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -560,12 +535,6 @@ figure.project-figure figcaption {
 .md-typeset .isqrt-stage-card.is-final {
   border-color: #a7f3d0;
   background: #f0fdf4;
-}
-
-[data-md-color-scheme="slate"] .md-typeset .isqrt-stage-card.is-taken,
-[data-md-color-scheme="slate"] .md-typeset .isqrt-stage-card.is-final {
-  border-color: #065f46;
-  background: #0b241c;
 }
 
 .md-typeset .isqrt-card-head {
@@ -596,13 +565,6 @@ figure.project-figure figcaption {
   color: #059669;
   border-color: #a7f3d0;
   background: #ecfdf5;
-}
-
-[data-md-color-scheme="slate"] .md-typeset .isqrt-card-head code.code-taken,
-[data-md-color-scheme="slate"] .md-typeset .isqrt-stage-card.is-final .isqrt-card-head code {
-  color: #34d399;
-  border-color: #065f46;
-  background: #0f2e24;
 }
 
 .md-typeset .isqrt-card-eq {
@@ -641,11 +603,6 @@ figure.project-figure figcaption {
   color: #059669;
 }
 
-[data-md-color-scheme="slate"] .md-typeset .isqrt-stage-card.is-taken .isqrt-card-foot strong,
-[data-md-color-scheme="slate"] .md-typeset .isqrt-stage-card.is-final .isqrt-card-foot strong {
-  color: #34d399;
-}
-
 .md-typeset .isqrt-trace-details summary {
   cursor: pointer;
   font-size: 0.76rem;
@@ -664,10 +621,6 @@ figure.project-figure figcaption {
 .step-selected {
   background: #eef4f7 !important;
   outline: 1px solid var(--project-accent);
-}
-
-[data-md-color-scheme="slate"] .step-selected {
-  background: #1e303c !important;
 }
 
 @media (max-width: 56rem) {

@@ -363,6 +363,24 @@ function initBmcWidget() {
   }, 120);
 }
 
+function enforceLightMode() {
+  document.documentElement.setAttribute("data-md-color-scheme", "default");
+  if (document.body) {
+    document.body.setAttribute("data-md-color-scheme", "default");
+  }
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i -= 1) {
+      const key = localStorage.key(i);
+      if (key && key.includes("__palette")) {
+        localStorage.removeItem(key);
+      }
+    }
+  } catch (_) {
+    // Ignore storage access errors in restricted privacy modes
+  }
+}
+
+enforceLightMode();
 initHeaderSponsor();
 initBmcWidget();
 
